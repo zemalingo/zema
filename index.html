@@ -1,218 +1,440 @@
+
 <!DOCTYPE html>
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#58cc70">
 <title>ZEMA - Leer Tigrinya</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f4fff5;color:#203b2c;font-family:Arial,sans-serif}
-header{background:#16834b;color:white;padding:18px;text-align:center}
-header h1{font-size:36px;margin:5px}
-header p{margin:5px}
-.stats{display:flex;justify-content:center;gap:22px;padding:14px;background:white;font-weight:bold}
-main{max-width:650px;margin:auto;padding:16px}
-.card{background:white;border-radius:20px;padding:20px;margin:15px 0;box-shadow:0 3px 12px #0001}
-.mascot{text-align:center;font-size:75px}
-h2{margin-top:5px}
-.lesson{display:flex;align-items:center;gap:15px;background:#e8f7ec;border-radius:16px;padding:15px;margin:12px 0}
-.lesson .symbol{font-size:32px}
-button{border:0;border-radius:14px;padding:14px;background:#16834b;color:white;font-size:16px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}
-.start{width:100%}
-.option{display:block;width:100%;margin:9px 0;background:#edf8ef;color:#203b2c;text-align:left;border:2px solid #d5ebd9}
-.option:disabled{opacity:1}
-.option:hover{background:#d7f1dc}
-#feedback{font-weight:bold;min-height:25px}
-.progress{height:12px;background:#e1eee4;border-radius:20px;overflow:hidden}
-#bar{height:100%;width:0;background:#20a45d;transition:.3s}
-.small{color:#668071;font-size:14px}
-footer{text-align:center;padding:25px;color:#668071}
-.hidden{display:none}
+:root {
+  --green:#58cc70;
+  --dark:#29964b;
+  --yellow:#ffc928;
+  --ink:#293b30;
+  --muted:#87948b;
+  --line:#e5eee6;
+  --bg:#fff;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:#fff;
+  color:var(--ink);
+  font-family:Arial,sans-serif;
+}
+header {
+  position:sticky;top:0;z-index:10;
+  background:#fff;
+  border-bottom:2px solid var(--line);
+  padding:12px 15px;
+}
+.top {
+  max-width:900px;margin:auto;
+  display:flex;align-items:center;
+  justify-content:space-between;gap:8px;
+}
+.logo {font-size:27px;font-weight:900;color:var(--dark)}
+.stats {display:flex;gap:7px}
+.stat {
+  border:1px solid var(--line);
+  padding:8px 9px;border-radius:12px;
+  font-weight:bold;font-size:14px;
+}
+main {max-width:680px;margin:auto;padding:20px 16px 100px}
+.page {display:none}
+.page.active {display:block}
+.welcome {
+  background:#e9f9e9;border-radius:22px;
+  padding:18px;display:flex;gap:14px;
+  align-items:center;
+}
+.mascot {font-size:65px}
+.welcome h1 {margin:0 0 7px;font-size:23px}
+.welcome p {margin:0;line-height:1.5;color:#476650}
+.unit {
+  margin-top:25px;background:var(--green);
+  color:white;padding:17px;border-radius:17px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.unit h2 {margin:0 0 5px;font-size:19px}
+.unit p {margin:0;font-size:13px}
+.unit button {
+  background:white;color:var(--dark);
+  box-shadow:0 3px #d5e8d5;
+}
+.path {
+  display:flex;flex-direction:column;
+  align-items:center;padding:20px 0;
+}
+.node {
+  width:82px;height:82px;border-radius:50%;
+  border:0;background:var(--green);
+  box-shadow:0 7px 0 var(--dark);
+  color:white;font-size:29px;font-weight:bold;
+  cursor:pointer;position:relative;
+}
+.node.done {background:var(--yellow);box-shadow:0 7px 0 #d9a51a}
+.node.locked {background:#dfe7df;box-shadow:0 7px 0 #c5d0c5;color:#89958a}
+.node:active {transform:translateY(5px);box-shadow:none}
+.node-label {
+  font-weight:bold;font-size:14px;
+  margin-top:10px;text-align:center;
+}
+.path-step {display:flex;flex-direction:column;align-items:center;margin:10px 0}
+.path-step:nth-child(2),.path-step:nth-child(4) {transform:translateX(65px)}
+.path-step:nth-child(3),.path-step:nth-child(5) {transform:translateX(-55px)}
+.path-line {height:28px;width:7px;background:#dfe9df;border-radius:9px}
+.section-title {margin:27px 0 10px}
+.card {
+  border:2px solid var(--line);border-radius:18px;
+  padding:17px;background:white;margin:12px 0;
+}
+.card h3 {margin:0 0 8px}
+.small {font-size:13px;color:var(--muted)}
+.primary {
+  background:var(--green);color:white;
+  border:0;border-radius:13px;padding:14px 19px;
+  font-weight:bold;font-size:16px;
+  box-shadow:0 4px var(--dark);cursor:pointer;
+}
+.secondary {
+  background:#f0f5f0;color:var(--ink);
+  border:0;border-radius:12px;padding:12px 16px;
+  font-weight:bold;cursor:pointer;
+}
+button:disabled {opacity:.55}
+.full {width:100%}
+.bottom {
+  position:fixed;bottom:0;left:0;right:0;
+  background:white;border-top:2px solid var(--line);
+  display:flex;justify-content:center;gap:45px;
+  padding:12px 10px;z-index:10;
+}
+.bottom button {
+  background:none;border:0;color:#77867b;
+  font-size:12px;font-weight:bold;cursor:pointer;
+}
+.bottom span {display:block;font-size:23px;margin-bottom:3px}
+.word {
+  text-align:center;padding:24px 12px;
+  border:2px solid var(--line);border-radius:20px;
+  margin:15px 0;
+}
+.tigrinya {font-size:42px;font-weight:bold;margin:10px}
+.pron {font-size:26px;color:var(--dark);font-weight:bold}
+.meaning {font-size:20px;margin-top:8px}
+.label {
+  font-size:11px;letter-spacing:1px;
+  color:var(--muted);font-weight:bold;
+}
+.question {font-size:21px;font-weight:bold;margin:20px 0}
+.choices {display:grid;gap:10px}
+.choice {
+  padding:15px;background:white;
+  border:2px solid var(--line);border-radius:13px;
+  font-size:16px;font-weight:bold;text-align:left;
+  cursor:pointer;
+}
+.choice.correct {border-color:var(--green);background:#e8f9e9}
+.choice.wrong {border-color:#e77;background:#fff0f0}
+.feedback {min-height:45px;padding:12px 0;font-weight:bold}
+.lesson-header {
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;
+}
+.lesson-progress {
+  height:10px;background:#edf1ed;
+  border-radius:20px;overflow:hidden;margin:16px 0;
+}
+.lesson-progress div {
+  height:100%;width:0;background:var(--green);
+  transition:width .2s;
+}
+.reward {text-align:center;padding:35px 10px}
+.reward .big {font-size:85px}
+.reward h1 {font-size:30px}
+.reward p {line-height:1.6}
+@media(max-width:390px) {
+  .stat {font-size:12px;padding:7px}
+  .logo {font-size:22px}
+  .stats {gap:4px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<h1>🦁 ZEMA</h1>
-<p>Leer Tigrinya, stap voor stap!</p>
+  <div class="top">
+    <div class="logo">🦁 ZEMA</div>
+    <div class="stats">
+      <div class="stat">🔥 <span id="streak">0</span></div>
+      <div class="stat">⭐ <span id="xp">0</span></div>
+      <div class="stat">❤️ <span id="hearts">5</span></div>
+    </div>
+  </div>
 </header>
 
-<div class="stats">
-<span>⭐ <span id="xp">0</span> XP</span>
-<span>❤️ <span id="hearts">5</span></span>
-<span>🔥 <span id="streak">1</span></span>
-</div>
-
 <main>
-<section id="home">
-<div class="card">
-<div class="mascot">🦁</div>
-<h2>Welkom bij ZEMA!</h2>
-<p>Ik ben ZEMA's leeuw! Samen leren we elke dag nieuwe Tigrinya-woorden en zinnen.</p>
-<p><strong>Jouw vooruitgang</strong></p>
-<div class="progress"><div id="bar"></div></div>
-<p class="small" id="progressText">0 van 4 lessen voltooid</p>
-</div>
+<section id="home" class="page active">
+  <div class="welcome">
+    <div class="mascot">🦁</div>
+    <div>
+      <h1>Hallo, leerling!</h1>
+      <p>Ik ben ZEMA. Kom, we leren samen Tigrinya!</p>
+    </div>
+  </div>
 
-<div class="card">
-<h2>🗺️ Jouw leerpad</h2>
-<div class="lesson">
-<div class="symbol">👋</div>
-<div><strong>Les 1: Begroetingen</strong><p class="small">Hallo en dank je wel</p></div>
-</div>
-<button class="start" onclick="startLesson(0)">START LES 1</button>
+  <div class="unit">
+    <div>
+      <h2>Unit 1 · De basis</h2>
+      <p>Begroeten en dagelijkse woorden</p>
+    </div>
+    <button class="primary" onclick="startLesson(0)">START</button>
+  </div>
 
-<div class="lesson">
-<div class="symbol">👨‍👩‍👧</div>
-<div><strong>Les 2: Familie</strong><p class="small">Woorden over familie</p></div>
-</div>
-<button class="start" id="lesson2" disabled>🔒 Eerst les 1 afronden</button>
+  <h2 class="section-title">🌱 Jouw leerpad</h2>
+  <p class="small">Voltooi lessen om verder te gaan!</p>
+  <div class="path" id="path"></div>
 
-<div class="lesson">
-<div class="symbol">🍎</div>
-<div><strong>Les 3: Eten en drinken</strong><p class="small">Wat eet en drink je?</p></div>
-</div>
-<button class="start" id="lesson3" disabled>🔒 Eerst les 2 afronden</button>
-
-<div class="lesson">
-<div class="symbol">🏫</div>
-<div><strong>Les 4: School en vrienden</strong><p class="small">Handige dagelijkse woorden</p></div>
-</div>
-<button class="start" id="lesson4" disabled>🔒 Eerst les 3 afronden</button>
-</div>
+  <div class="card">
+    <h3>🦁 Je leert elke dag meer!</h3>
+    <p class="small">Oefen regelmatig en verzamel XP om verder te komen.</p>
+  </div>
 </section>
 
-<section id="quiz" class="hidden">
-<div class="card">
-<p id="lessonLabel" class="small">LES 1</p>
-<p>⭐ <span id="questionNumber">1</span> / <span id="totalQuestions">3</span></p>
-<div class="progress"><div id="quizBar"></div></div>
-<div class="mascot">🦁</div>
-<h2 id="question">Wat betekent Selam?</h2>
-<div id="options"></div>
-<p id="feedback"></p>
-<button id="next" class="start" onclick="nextQuestion()" disabled>VERDER</button>
-</div>
-<button class="start" onclick="goHome()">← Terug naar leerpad</button>
+<section id="learn" class="page">
+  <button class="secondary" onclick="showPage('home')">← Terug</button>
+  <div class="lesson-header">
+    <h2 id="lessonTitle">Les</h2>
+    <strong>❤️ <span id="lessonHearts">5</span></strong>
+  </div>
+  <div class="lesson-progress"><div id="bar"></div></div>
+  <p class="small" id="counter"></p>
+  <div id="wordArea"></div>
+  <div class="question" id="question"></div>
+  <div class="choices" id="choices"></div>
+  <div class="feedback" id="feedback"></div>
+  <button class="primary full" id="next" style="display:none" onclick="nextQuestion()">Verder →</button>
 </section>
 
-<section id="finished" class="hidden">
-<div class="card" style="text-align:center">
-<div class="mascot">🦁🏆</div>
-<h2>Goed gedaan!</h2>
-<p>Je hebt de les afgerond!</p>
-<h2>⭐ +30 XP</h2>
-<button class="start" onclick="goHome()">TERUG NAAR MIJN LEERPAD</button>
-</div>
+<section id="finish" class="page">
+  <div class="reward">
+    <div class="big">🏆🦁</div>
+    <h1>Fantastisch!</h1>
+    <p>Je hebt deze les voltooid.</p>
+    <h2>⭐ +30 XP</h2>
+    <p>Je bent een stap dichter bij het spreken van Tigrinya!</p>
+    <button class="primary full" onclick="showPage('home')">Verder leren</button>
+  </div>
+</section>
+
+<section id="profile" class="page">
+  <h1>Jouw profiel 🦁</h1>
+  <div class="card"><h3>⭐ Ervaring</h3><h2 id="profileXP">0 XP</h2></div>
+  <div class="card"><h3>🏆 Voltooide lessen</h3><h2 id="profileLessons">0</h2></div>
+  <div class="card"><h3>🔥 Dagen op rij</h3><h2 id="profileStreak">0</h2></div>
+  <button class="secondary" onclick="resetProgress()">Voortgang opnieuw instellen</button>
 </section>
 </main>
 
-<footer>🦁 ZEMA · Elke dag een beetje Tigrinya</footer>
+<nav class="bottom">
+  <button onclick="showPage('home')"><span>🗺️</span>Leren</button>
+  <button onclick="showPage('profile')"><span>👤</span>Profiel</button>
+</nav>
 
 <script>
 const lessons = [
-[
-{q:"Wat betekent ሰላም?",a:["Hallo","Dank je wel","Water"],c:0},
-{q:"Wat betekent የቐንየለይ?",a:["Tot ziens","Dank je wel","Hallo"],c:1},
-{q:"Welke begroeting herken je?",a:["ሰላም","ቤት","ማይ"],c:0}
-],
-[
-{q:"Welk woord betekent moeder?",a:["ኣደ","ኣቦ","ማይ"],c:0},
-{q:"Welk woord betekent vader?",a:["ቤት","ኣቦ","ኣደ"],c:1},
-{q:"Welk woord betekent familie?",a:["ስድራ","ማይ","ቡን"],c:0}
-],
-[
-{q:"Welk woord betekent water?",a:["ማይ","ቤት","ኣደ"],c:0},
-{q:"Welk woord betekent koffie?",a:["ቡን","ሰላም","ኣቦ"],c:0},
-{q:"Welk woord betekent huis?",a:["ማይ","ቤት","ቡን"],c:1}
-],
-[
-{q:"Welk woord betekent school?",a:["ቤት ትምህርቲ","ማይ","ቡን"],c:0},
-{q:"Wat betekent ሰላም?",a:["Hallo","Water","Vader"],c:0},
-{q:"Wat betekent የቐንየለይ?",a:["Dank je wel","School","Moeder"],c:0}
-]
+ {title:"Begroeten",icon:"👋",words:[
+  {t:"ሰላም",p:"Selam",n:"Hallo"},
+  {t:"ከመይ ኣለኻ?",p:"Kemey alekha?",n:"Hoe gaat het? (tegen een man)"},
+  {t:"ከመይ ኣለኺ?",p:"Kemey alekhi?",n:"Hoe gaat het? (tegen een vrouw)"}
+ ]},
+ {title:"Dagelijkse woorden",icon:"🏠",words:[
+  {t:"ማይ",p:"May",n:"Water"},
+  {t:"ቤት",p:"Bet",n:"Huis"},
+  {t:"ቡን",p:"Bun",n:"Koffie"}
+ ]},
+ {title:"Handige zinnen",icon:"💬",words:[
+  {t:"የቐንየለይ",p:"Yekenyeley",n:"Dank je wel"},
+  {t:"እወ",p:"Ewo",n:"Ja"},
+  {t:"ኣይፋልን",p:"Ayfalin",n:"Nee"}
+ ]},
+ {title:"Familie",icon:"👨‍👩‍👧",words:[
+  {t:"ኣደ",p:"Ade",n:"Moeder"},
+  {t:"ኣቦ",p:"Abo",n:"Vader"},
+  {t:"ሓው",p:"Haw",n:"Broer"}
+ ]},
+ {title:"Eten en drinken",icon:"🍎",words:[
+  {t:"ማይ",p:"May",n:"Water"},
+  {t:"ቡን",p:"Bun",n:"Koffie"},
+  {t:"ባኒ",p:"Bani",n:"Brood"}
+ ]}
 ];
 
-let xp=Number(localStorage.getItem("zemaXP")||0);
-let completed=Number(localStorage.getItem("zemaDone")||0);
-let hearts=5, currentLesson=0, question=0, answered=false;
+let xp = Number(localStorage.getItem("zema_xp") || 0);
+let hearts = Number(localStorage.getItem("zema_hearts") || 5);
+let completed = JSON.parse(localStorage.getItem("zema_done") || "[]");
+let streak = Number(localStorage.getItem("zema_streak") || 0);
+let lastDay = localStorage.getItem("zema_day") || "";
+let lessonIndex = 0;
+let questionIndex = 0;
+let order = [];
+let answered = false;
 
-function update(){
-document.getElementById("xp").textContent=xp;
-document.getElementById("hearts").textContent=hearts;
-document.getElementById("bar").style.width=(completed/4*100)+"%";
-document.getElementById("progressText").textContent=completed+" van 4 lessen voltooid";
-for(let i=2;i<=4;i++){
-document.getElementById("lesson"+i).disabled=completed<i-1;
-document.getElementById("lesson"+i).textContent=completed>=i-1?"START LES "+i:"🔒 Eerst les "+(i-1)+" afronden";
-document.getElementById("lesson"+i).onclick=()=>startLesson(i-1);
+function save() {
+ localStorage.setItem("zema_xp",xp);
+ localStorage.setItem("zema_hearts",hearts);
+ localStorage.setItem("zema_done",JSON.stringify(completed));
+ localStorage.setItem("zema_streak",streak);
+ localStorage.setItem("zema_day",lastDay);
+ update();
 }
+
+function update() {
+ document.getElementById("xp").textContent=xp;
+ document.getElementById("hearts").textContent=hearts;
+ document.getElementById("streak").textContent=streak;
+ document.getElementById("lessonHearts").textContent=hearts;
+ document.getElementById("profileXP").textContent=xp+" XP";
+ document.getElementById("profileLessons").textContent=completed.length;
+ document.getElementById("profileStreak").textContent=streak;
+ renderPath();
 }
-function startLesson(n){
-if(n>completed)return;
-currentLesson=n;question=0;hearts=5;
-document.getElementById("home").classList.add("hidden");
-document.getElementById("finished").classList.add("hidden");
-document.getElementById("quiz").classList.remove("hidden");
-document.getElementById("lessonLabel").textContent="LES "+(n+1);
-showQuestion();
+
+function showPage(id) {
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ update();
+ window.scrollTo(0,0);
 }
-function showQuestion(){
-answered=false;
-let q=lessons[currentLesson][question];
-document.getElementById("question").textContent=q.q;
-document.getElementById("questionNumber").textContent=question+1;
-document.getElementById("totalQuestions").textContent=lessons[currentLesson].length;
-document.getElementById("quizBar").style.width=(question/lessons[currentLesson].length*100)+"%";
-document.getElementById("feedback").textContent="";
-document.getElementById("next").disabled=true;
-document.getElementById("options").innerHTML="";
-q.a.forEach((answer,i)=>{
-let b=document.createElement("button");
-b.className="option";
-b.textContent=answer;
-b.onclick=()=>checkAnswer(i,b);
-document.getElementById("options").appendChild(b);
-});
+
+function renderPath() {
+ const path=document.getElementById("path");
+ if(!path) return;
+ path.innerHTML="";
+ lessons.forEach((lesson,i)=>{
+  const unlocked=i===0 || completed.includes(i-1);
+  const done=completed.includes(i);
+  const step=document.createElement("div");
+  step.className="path-step";
+  const btn=document.createElement("button");
+  btn.className="node "+(done?"done":unlocked?"":"locked");
+  btn.textContent=done?"✓":unlocked?lesson.icon:"🔒";
+  btn.disabled=!unlocked;
+  btn.onclick=()=>startLesson(i);
+  const label=document.createElement("div");
+  label.className="node-label";
+  label.textContent="Les "+(i+1)+": "+lesson.title;
+  step.append(btn,label);
+  path.append(step);
+  if(i<lessons.length-1){
+   const line=document.createElement("div");
+   line.className="path-line";
+   path.append(line);
+  }
+ });
 }
-function checkAnswer(i,button){
-if(answered)return;
-answered=true;
-let q=lessons[currentLesson][question];
-document.querySelectorAll(".option").forEach(b=>b.disabled=true);
-if(i===q.c){
-xp+=10;
-document.getElementById("feedback").textContent="Goed gedaan! +10 XP ⭐";
-button.style.borderColor="#20a45d";
-}else{
-hearts--;
-document.getElementById("feedback").textContent="Nog niet juist! Het goede antwoord is: "+q.a[q.c];
-button.style.borderColor="#dc6868";
+
+function startLesson(i) {
+ if(hearts<=0) {
+  alert("Je hebt geen hartjes meer. Probeer het later opnieuw!");
+  return;
+ }
+ lessonIndex=i;
+ questionIndex=0;
+ order=[...lessons[i].words];
+ showPage("learn");
+ document.getElementById("lessonTitle").textContent=
+  lessons[i].icon+" "+lessons[i].title;
+ showQuestion();
 }
-localStorage.setItem("zemaXP",xp);
-document.getElementById("xp").textContent=xp;
-document.getElementById("hearts").textContent=hearts;
-document.getElementById("next").disabled=false;
+
+function showQuestion() {
+ answered=false;
+ const words=lessons[lessonIndex].words;
+ const word=order[questionIndex];
+ document.getElementById("counter").textContent=
+  "Vraag "+(questionIndex+1)+" van "+order.length;
+ document.getElementById("bar").style.width=
+  (questionIndex/order.length*100)+"%";
+ document.getElementById("wordArea").innerHTML=`
+  <div class="word">
+   <div class="label">TIGRINYA</div>
+   <div class="tigrinya">${word.t}</div>
+   <div class="label">UITSPRAAK</div>
+   <div class="pron">${word.p}</div>
+   <div class="label" style="margin-top:13px">NEDERLANDS</div>
+   <div class="meaning">${word.n}</div>
+  </div>`;
+ document.getElementById("question").textContent=
+  "Wat betekent dit woord?";
+ document.getElementById("feedback").textContent="";
+ document.getElementById("next").style.display="none";
+
+ const options=[...words.filter(w=>w.n!==word.n).slice(0,2),word]
+  .sort(()=>Math.random()-.5);
+ const area=document.getElementById("choices");
+ area.innerHTML="";
+ options.forEach(option=>{
+  const b=document.createElement("button");
+  b.className="choice";
+  b.textContent=option.n;
+  b.onclick=()=>answer(option,word,b);
+  area.append(b);
+ });
 }
-function nextQuestion(){
-if(!answered)return;
-if(question<lessons[currentLesson].length-1){
-question++;showQuestion();
-}else{
-completed=Math.max(completed,currentLesson+1);
-localStorage.setItem("zemaDone",completed);
-document.getElementById("quiz").classList.add("hidden");
-document.getElementById("finished").classList.remove("hidden");
-update();
+
+function answer(option,word,button) {
+ if(answered) return;
+ answered=true;
+ document.querySelectorAll(".choice").forEach(b=>b.disabled=true);
+ const feedback=document.getElementById("feedback");
+ if(option.n===word.n) {
+  button.classList.add("correct");
+  feedback.textContent="🎉 Helemaal goed! +10 XP";
+  feedback.style.color="#29964b";
+  xp+=10;
+ } else {
+  button.classList.add("wrong");
+  feedback.textContent="Bijna! Het juiste antwoord is "+word.n+".";
+  feedback.style.color="#c44";
+  hearts=Math.max(0,hearts-1);
+ }
+ save();
+ document.getElementById("next").style.display="block";
+ document.getElementById("next").textContent=
+  questionIndex===order.length-1?"Les afronden":"Verder →";
 }
+
+function nextQuestion() {
+ questionIndex++;
+ if(questionIndex<order.length) {
+  showQuestion();
+ } else {
+  if(!completed.includes(lessonIndex)) {
+   completed.push(lessonIndex);
+   xp+=30;
+  }
+  const today=new Date().toDateString();
+  if(lastDay!==today) {
+   const yesterday=new Date(Date.now()-86400000).toDateString();
+   streak=lastDay===yesterday?streak+1:1;
+   lastDay=today;
+  }
+  save();
+  showPage("finish");
+ }
 }
-function goHome(){
-document.getElementById("quiz").classList.add("hidden");
-document.getElementById("finished").classList.add("hidden");
-document.getElementById("home").classList.remove("hidden");
-update();
+
+function resetProgress() {
+ if(confirm("Wil je al je ZEMA-voortgang opnieuw instellen?")) {
+  xp=0;hearts=5;streak=0;completed=[];lastDay="";
+  save();
+  showPage("home");
+ }
 }
+
 update();
 </script>
 </body>

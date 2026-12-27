@@ -6,98 +6,214 @@
 <title>ZEMA - Leer Tigrinya</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4fff5;color:#183b2b}
-header{background:#16834b;color:white;padding:25px;text-align:center}
-header h1{font-size:38px;margin:0}
-main{max-width:650px;margin:25px auto;padding:15px}
-.card{background:white;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 3px 12px #0001}
-button{border:0;border-radius:12px;padding:14px 18px;background:#16834b;color:white;font-size:16px;font-weight:bold;cursor:pointer;margin:5px}
-button:hover{background:#10683b}
-.option{display:block;width:100%;background:#e8f7ec;color:#183b2b;text-align:left}
-.option:hover{background:#c9eed4}
-.small{color:#527260}
+body{margin:0;background:#f4fff5;color:#203b2c;font-family:Arial,sans-serif}
+header{background:#16834b;color:white;padding:18px;text-align:center}
+header h1{font-size:36px;margin:5px}
+header p{margin:5px}
+.stats{display:flex;justify-content:center;gap:22px;padding:14px;background:white;font-weight:bold}
+main{max-width:650px;margin:auto;padding:16px}
+.card{background:white;border-radius:20px;padding:20px;margin:15px 0;box-shadow:0 3px 12px #0001}
+.mascot{text-align:center;font-size:75px}
+h2{margin-top:5px}
+.lesson{display:flex;align-items:center;gap:15px;background:#e8f7ec;border-radius:16px;padding:15px;margin:12px 0}
+.lesson .symbol{font-size:32px}
+button{border:0;border-radius:14px;padding:14px;background:#16834b;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.start{width:100%}
+.option{display:block;width:100%;margin:9px 0;background:#edf8ef;color:#203b2c;text-align:left;border:2px solid #d5ebd9}
+.option:disabled{opacity:1}
+.option:hover{background:#d7f1dc}
 #feedback{font-weight:bold;min-height:25px}
+.progress{height:12px;background:#e1eee4;border-radius:20px;overflow:hidden}
+#bar{height:100%;width:0;background:#20a45d;transition:.3s}
+.small{color:#668071;font-size:14px}
+footer{text-align:center;padding:25px;color:#668071}
+.hidden{display:none}
 </style>
 </head>
 <body>
+
 <header>
-<h1>🌿 ZEMA</h1>
-<p>Leer elke dag een beetje Tigrinya!</p>
+<h1>🦁 ZEMA</h1>
+<p>Leer Tigrinya, stap voor stap!</p>
 </header>
+
+<div class="stats">
+<span>⭐ <span id="xp">0</span> XP</span>
+<span>❤️ <span id="hearts">5</span></span>
+<span>🔥 <span id="streak">1</span></span>
+</div>
+
 <main>
+<section id="home">
 <div class="card">
+<div class="mascot">🦁</div>
 <h2>Welkom bij ZEMA!</h2>
-<p>Leer handige Tigrinya-woorden en zinnen op een leuke manier.</p>
-<p>⭐ XP: <strong id="xp">0</strong></p>
-<p>❤️ Levens: <strong id="hearts">5</strong></p>
+<p>Ik ben ZEMA's leeuw! Samen leren we elke dag nieuwe Tigrinya-woorden en zinnen.</p>
+<p><strong>Jouw vooruitgang</strong></p>
+<div class="progress"><div id="bar"></div></div>
+<p class="small" id="progressText">0 van 4 lessen voltooid</p>
 </div>
 
 <div class="card">
-<h2>📚 Les 1: Begroetingen</h2>
-<p class="small">Leer je eerste dagelijkse woorden.</p>
-<p><strong>ሰላም</strong> — Selam</p>
-<p>Betekenis: Hallo</p>
-<hr>
-<p><strong>የቐንየለይ</strong> — Yekenyeley</p>
-<p>Betekenis: Dank je wel</p>
-<hr>
-<p><strong>ከመይ ኣለኻ?</strong> — Kemey aleka?</p>
-<p>Betekenis: Hoe gaat het met je? (tegen een man)</p>
+<h2>🗺️ Jouw leerpad</h2>
+<div class="lesson">
+<div class="symbol">👋</div>
+<div><strong>Les 1: Begroetingen</strong><p class="small">Hallo en dank je wel</p></div>
 </div>
+<button class="start" onclick="startLesson(0)">START LES 1</button>
 
-<div class="card">
-<h2>🎯 Quiz</h2>
-<p><strong>Wat betekent Selam?</strong></p>
-<div id="options">
-<button class="option" onclick="answer(false)">Dank je wel</button>
-<button class="option" onclick="answer(true)">Hallo</button>
-<button class="option" onclick="answer(false)">Tot morgen</button>
+<div class="lesson">
+<div class="symbol">👨‍👩‍👧</div>
+<div><strong>Les 2: Familie</strong><p class="small">Woorden over familie</p></div>
 </div>
+<button class="start" id="lesson2" disabled>🔒 Eerst les 1 afronden</button>
+
+<div class="lesson">
+<div class="symbol">🍎</div>
+<div><strong>Les 3: Eten en drinken</strong><p class="small">Wat eet en drink je?</p></div>
+</div>
+<button class="start" id="lesson3" disabled>🔒 Eerst les 2 afronden</button>
+
+<div class="lesson">
+<div class="symbol">🏫</div>
+<div><strong>Les 4: School en vrienden</strong><p class="small">Handige dagelijkse woorden</p></div>
+</div>
+<button class="start" id="lesson4" disabled>🔒 Eerst les 3 afronden</button>
+</div>
+</section>
+
+<section id="quiz" class="hidden">
+<div class="card">
+<p id="lessonLabel" class="small">LES 1</p>
+<p>⭐ <span id="questionNumber">1</span> / <span id="totalQuestions">3</span></p>
+<div class="progress"><div id="quizBar"></div></div>
+<div class="mascot">🦁</div>
+<h2 id="question">Wat betekent Selam?</h2>
+<div id="options"></div>
 <p id="feedback"></p>
-<button onclick="nextQuestion()">Volgende vraag ➜</button>
+<button id="next" class="start" onclick="nextQuestion()" disabled>VERDER</button>
 </div>
+<button class="start" onclick="goHome()">← Terug naar leerpad</button>
+</section>
+
+<section id="finished" class="hidden">
+<div class="card" style="text-align:center">
+<div class="mascot">🦁🏆</div>
+<h2>Goed gedaan!</h2>
+<p>Je hebt de les afgerond!</p>
+<h2>⭐ +30 XP</h2>
+<button class="start" onclick="goHome()">TERUG NAAR MIJN LEERPAD</button>
+</div>
+</section>
 </main>
 
-<script>
-let xp=0;
-let hearts=5;
-let question=0;
+<footer>🦁 ZEMA · Elke dag een beetje Tigrinya</footer>
 
-const questions=[
-{q:"Wat betekent Selam?",answers:["Dank je wel","Hallo","Tot morgen"],correct:1},
-{q:"Wat betekent Yekenyeley?",answers:["Dank je wel","Hallo","Water"],correct:0},
-{q:"Wat betekent Kemey aleka?",answers:["Hoe gaat het met je?","Goedemorgen","Tot ziens"],correct:0}
+<script>
+const lessons = [
+[
+{q:"Wat betekent ሰላም?",a:["Hallo","Dank je wel","Water"],c:0},
+{q:"Wat betekent የቐንየለይ?",a:["Tot ziens","Dank je wel","Hallo"],c:1},
+{q:"Welke begroeting herken je?",a:["ሰላም","ቤት","ማይ"],c:0}
+],
+[
+{q:"Welk woord betekent moeder?",a:["ኣደ","ኣቦ","ማይ"],c:0},
+{q:"Welk woord betekent vader?",a:["ቤት","ኣቦ","ኣደ"],c:1},
+{q:"Welk woord betekent familie?",a:["ስድራ","ማይ","ቡን"],c:0}
+],
+[
+{q:"Welk woord betekent water?",a:["ማይ","ቤት","ኣደ"],c:0},
+{q:"Welk woord betekent koffie?",a:["ቡን","ሰላም","ኣቦ"],c:0},
+{q:"Welk woord betekent huis?",a:["ማይ","ቤት","ቡን"],c:1}
+],
+[
+{q:"Welk woord betekent school?",a:["ቤት ትምህርቲ","ማይ","ቡን"],c:0},
+{q:"Wat betekent ሰላም?",a:["Hallo","Water","Vader"],c:0},
+{q:"Wat betekent የቐንየለይ?",a:["Dank je wel","School","Moeder"],c:0}
+]
 ];
 
-function showQuestion(){
-let q=questions[question];
-document.querySelector(".card:nth-of-type(3) h2").textContent="🎯 Quiz";
-document.querySelector(".card:nth-of-type(3) p strong").textContent=q.q;
-document.getElementById("feedback").textContent="";
-document.getElementById("options").innerHTML=q.answers.map((a,i)=>
-`<button class="option" onclick="answer(${i===q.correct})">${a}</button>`
-).join("");
-}
+let xp=Number(localStorage.getItem("zemaXP")||0);
+let completed=Number(localStorage.getItem("zemaDone")||0);
+let hearts=5, currentLesson=0, question=0, answered=false;
 
-function answer(correct){
-let feedback=document.getElementById("feedback");
-if(correct){
-xp+=10;
+function update(){
 document.getElementById("xp").textContent=xp;
-feedback.textContent="Goed gedaan! +10 XP ⭐";
-}else{
-hearts=Math.max(0,hearts-1);
 document.getElementById("hearts").textContent=hearts;
-feedback.textContent="Dat is niet juist. Probeer de volgende!";
+document.getElementById("bar").style.width=(completed/4*100)+"%";
+document.getElementById("progressText").textContent=completed+" van 4 lessen voltooid";
+for(let i=2;i<=4;i++){
+document.getElementById("lesson"+i).disabled=completed<i-1;
+document.getElementById("lesson"+i).textContent=completed>=i-1?"START LES "+i:"🔒 Eerst les "+(i-1)+" afronden";
+document.getElementById("lesson"+i).onclick=()=>startLesson(i-1);
 }
-document.querySelectorAll("#options button").forEach(b=>b.disabled=true);
 }
-
+function startLesson(n){
+if(n>completed)return;
+currentLesson=n;question=0;hearts=5;
+document.getElementById("home").classList.add("hidden");
+document.getElementById("finished").classList.add("hidden");
+document.getElementById("quiz").classList.remove("hidden");
+document.getElementById("lessonLabel").textContent="LES "+(n+1);
+showQuestion();
+}
+function showQuestion(){
+answered=false;
+let q=lessons[currentLesson][question];
+document.getElementById("question").textContent=q.q;
+document.getElementById("questionNumber").textContent=question+1;
+document.getElementById("totalQuestions").textContent=lessons[currentLesson].length;
+document.getElementById("quizBar").style.width=(question/lessons[currentLesson].length*100)+"%";
+document.getElementById("feedback").textContent="";
+document.getElementById("next").disabled=true;
+document.getElementById("options").innerHTML="";
+q.a.forEach((answer,i)=>{
+let b=document.createElement("button");
+b.className="option";
+b.textContent=answer;
+b.onclick=()=>checkAnswer(i,b);
+document.getElementById("options").appendChild(b);
+});
+}
+function checkAnswer(i,button){
+if(answered)return;
+answered=true;
+let q=lessons[currentLesson][question];
+document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+if(i===q.c){
+xp+=10;
+document.getElementById("feedback").textContent="Goed gedaan! +10 XP ⭐";
+button.style.borderColor="#20a45d";
+}else{
+hearts--;
+document.getElementById("feedback").textContent="Nog niet juist! Het goede antwoord is: "+q.a[q.c];
+button.style.borderColor="#dc6868";
+}
+localStorage.setItem("zemaXP",xp);
+document.getElementById("xp").textContent=xp;
+document.getElementById("hearts").textContent=hearts;
+document.getElementById("next").disabled=false;
+}
 function nextQuestion(){
-question=(question+1)%questions.length;
-showQuestion();
+if(!answered)return;
+if(question<lessons[currentLesson].length-1){
+question++;showQuestion();
+}else{
+completed=Math.max(completed,currentLesson+1);
+localStorage.setItem("zemaDone",completed);
+document.getElementById("quiz").classList.add("hidden");
+document.getElementById("finished").classList.remove("hidden");
+update();
 }
-showQuestion();
+}
+function goHome(){
+document.getElementById("quiz").classList.add("hidden");
+document.getElementById("finished").classList.add("hidden");
+document.getElementById("home").classList.remove("hidden");
+update();
+}
+update();
 </script>
 </body>
 </html>

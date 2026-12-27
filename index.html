@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZEMA - Leer Tigrinya</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4fff5;color:#183b2b}
+header{background:#16834b;color:white;padding:25px;text-align:center}
+header h1{font-size:38px;margin:0}
+main{max-width:650px;margin:25px auto;padding:15px}
+.card{background:white;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 3px 12px #0001}
+button{border:0;border-radius:12px;padding:14px 18px;background:#16834b;color:white;font-size:16px;font-weight:bold;cursor:pointer;margin:5px}
+button:hover{background:#10683b}
+.option{display:block;width:100%;background:#e8f7ec;color:#183b2b;text-align:left}
+.option:hover{background:#c9eed4}
+.small{color:#527260}
+#feedback{font-weight:bold;min-height:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌿 ZEMA</h1>
+<p>Leer elke dag een beetje Tigrinya!</p>
+</header>
+<main>
+<div class="card">
+<h2>Welkom bij ZEMA!</h2>
+<p>Leer handige Tigrinya-woorden en zinnen op een leuke manier.</p>
+<p>⭐ XP: <strong id="xp">0</strong></p>
+<p>❤️ Levens: <strong id="hearts">5</strong></p>
+</div>
+
+<div class="card">
+<h2>📚 Les 1: Begroetingen</h2>
+<p class="small">Leer je eerste dagelijkse woorden.</p>
+<p><strong>ሰላም</strong> — Selam</p>
+<p>Betekenis: Hallo</p>
+<hr>
+<p><strong>የቐንየለይ</strong> — Yekenyeley</p>
+<p>Betekenis: Dank je wel</p>
+<hr>
+<p><strong>ከመይ ኣለኻ?</strong> — Kemey aleka?</p>
+<p>Betekenis: Hoe gaat het met je? (tegen een man)</p>
+</div>
+
+<div class="card">
+<h2>🎯 Quiz</h2>
+<p><strong>Wat betekent Selam?</strong></p>
+<div id="options">
+<button class="option" onclick="answer(false)">Dank je wel</button>
+<button class="option" onclick="answer(true)">Hallo</button>
+<button class="option" onclick="answer(false)">Tot morgen</button>
+</div>
+<p id="feedback"></p>
+<button onclick="nextQuestion()">Volgende vraag ➜</button>
+</div>
+</main>
+
+<script>
+let xp=0;
+let hearts=5;
+let question=0;
+
+const questions=[
+{q:"Wat betekent Selam?",answers:["Dank je wel","Hallo","Tot morgen"],correct:1},
+{q:"Wat betekent Yekenyeley?",answers:["Dank je wel","Hallo","Water"],correct:0},
+{q:"Wat betekent Kemey aleka?",answers:["Hoe gaat het met je?","Goedemorgen","Tot ziens"],correct:0}
+];
+
+function showQuestion(){
+let q=questions[question];
+document.querySelector(".card:nth-of-type(3) h2").textContent="🎯 Quiz";
+document.querySelector(".card:nth-of-type(3) p strong").textContent=q.q;
+document.getElementById("feedback").textContent="";
+document.getElementById("options").innerHTML=q.answers.map((a,i)=>
+`<button class="option" onclick="answer(${i===q.correct})">${a}</button>`
+).join("");
+}
+
+function answer(correct){
+let feedback=document.getElementById("feedback");
+if(correct){
+xp+=10;
+document.getElementById("xp").textContent=xp;
+feedback.textContent="Goed gedaan! +10 XP ⭐";
+}else{
+hearts=Math.max(0,hearts-1);
+document.getElementById("hearts").textContent=hearts;
+feedback.textContent="Dat is niet juist. Probeer de volgende!";
+}
+document.querySelectorAll("#options button").forEach(b=>b.disabled=true);
+}
+
+function nextQuestion(){
+question=(question+1)%questions.length;
+showQuestion();
+}
+showQuestion();
+</script>
+</body>
+</html>
